@@ -90,3 +90,7 @@ Video diolah di HP dan tidak dikirim. Yang lewat ke TV hanya letak tangan. Inter
 | `src/layar.js` | Permainan dan menu |
 
 `npm test` menjalankan tes. Tambahkan `?uji=1` di alamat untuk mengirim tangan buatan lewat `__kota.terima()`, dan jalankan server tes dengan `SIMPANAN=/folder/lain` supaya dunia asli tidak tersentuh. Urutan balok di `blok.js` ikut tersimpan di berkas dunia, jadi balok baru ditambahkan di paling akhir.
+
+## Lisensi
+
+[MIT](LICENSE)
