@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12302F">
+<title>Kamera Kota Kita</title>
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/dist/gaya.css">
+</head>
+<body class="hal-kamera">
+<canvas id="cermin" aria-label="Cermin kamera"></canvas>
+<main>
+  <section id="k-mulai" class="papan">
+    <h1>Mau main pakai apa?</h1>
+    
+    <label for="k-kode">Kode di TV</label>
+    <input id="k-kode" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="6">
+    <button class="utama" id="k-stik">Pakai HP ini sebagai stik</button>
+    <button id="k-nyala">Nyalakan kamera, main pakai tangan</button>
+    <p class="halus">Kalau pakai tangan: sandarkan HP atau iPad di dekat TV setinggi dada, posisi tidur, layarnya menghadap ke kamu.</p>
+    <div id="maju" hidden><p id="maju-teks">Membuka kamera</p><progress id="maju-bar" max="1" value="0"></progress></div>
+    <p class="galat" id="galat" role="alert" hidden></p>
+    <p class="halus">Video tidak dikirim ke mana pun. TV hanya menerima letak tanganmu.</p>
+  </section>
+  <section id="k-hidup" hidden>
+    <p class="papan" id="k-status" aria-live="polite">Menyambung ke TV</p>
+    <p class="papan" id="k-tips"></p>
+  </section>
+  <section id="stik-hp" hidden>
+    <div id="st-kiri"><p>Geser di sini untuk jalan</p></div><div id="st-kanan"><p>Geser di sini untuk menoleh</p></div>
+    <div id="st-tuas"><i></i></div>
+    <div class="st-atas"><button data-b="9">Menu</button><button data-b="14">Batal</button><button data-b="15">Putar</button><button data-b="12">Terbang</button><button data-b="13">Kamera</button><span id="st-status" aria-live="polite"></span></div>
+    <div class="st-tombol"><button data-b="4">◀ Balok</button><button data-b="5">Balok ▶</button><button data-b="3">Tas</button><button data-b="7">Hapus</button><button data-b="0">Lompat</button><button data-b="6" class="utama">Pasang</button><button data-b="1">Kembali / turun</button></div>
+  </section>
+</main>
+<script type="module" src="/dist/kamera.js"></script>
+</body>
+</html>

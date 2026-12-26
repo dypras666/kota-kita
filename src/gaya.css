@@ -1,0 +1,86 @@
+@import '@fontsource/silkscreen/latin-700.css';
+@import '@fontsource-variable/rubik/wght.css';
+
+/* Warna tegel kunci: hijau tua, krem, kunyit, bata. Semua sudut siku, seperti baloknya. */
+:root {
+  --tua: #12302F; --hijau: #1F5654; --krem: #FFF3D6; --krem2: #EAD9B0; --kunyit: #F5A623; --bata: #B5452F;
+  font: 500 clamp(15px, 1.15vw + .75vh, 40px)/1.4 'Rubik Variable', system-ui, sans-serif; color: var(--tua);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #A9D8EE; overscroll-behavior: none; }
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+#panggung { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#kursor { position: fixed; left: 0; top: 0; width: 7.5rem; height: 7.5rem; margin: -3.75rem 0 0 -3.75rem; pointer-events: none; z-index: 60; will-change: transform; opacity: 0; }
+h1, .judul, .dunia-pilih b { font-family: 'Silkscreen', monospace; font-weight: 700; line-height: 1.1; }
+h1 { font-size: 2.2rem; } h2 { font-size: 1.6rem; font-weight: 800; }
+
+button { font: inherit; font-weight: 650; color: var(--tua); background: var(--krem); border: 0; border-bottom: .28rem solid var(--krem2); padding: .55rem 1.1rem .45rem; min-height: 2.9rem; cursor: pointer; }
+button.utama { background: var(--kunyit); border-color: #B87410; }
+button.dituju, button:hover, button:focus-visible { outline: .22rem solid var(--kunyit); outline-offset: .12rem; }
+button.utama.dituju, button.utama:hover, button.utama:focus-visible { outline-color: var(--krem); }
+button.nyala { background: var(--hijau); color: var(--krem); border-color: var(--tua); }
+button:disabled { opacity: .45; }
+
+.layar { position: fixed; inset: 0; display: none; padding: 2rem; z-index: 20; }
+.layar.aktif { display: grid; place-items: center; }
+.papan { background: var(--krem); padding: 1.4rem 1.7rem; border-bottom: .4rem solid var(--krem2); }
+.papan > * + * { margin-top: .7rem; }
+.papan ol { padding-left: 1.3em; margin: 1rem 0; } .papan li + li { margin-top: .45rem; }
+.papan.dua { display: grid; grid-template-columns: minmax(0, 25rem) auto; gap: 2.2rem; align-items: center; }
+.papan.dua > * + * { margin-top: 0; }
+.qr { text-align: center; } .qr svg { width: min(17rem, 50vh); height: auto; display: block; } .qr b { font-size: 2rem; font-weight: 800; letter-spacing: .14em; }
+.halus { font-size: .82rem; color: #3E5A55; overflow-wrap: anywhere; } .galat { color: var(--bata); font-weight: 700; }
+
+#l-menu.aktif { grid-template-rows: auto 1fr auto; }
+.judul { font-size: 4rem; color: var(--krem); text-shadow: 0 .09em 0 var(--tua), .045em .045em 0 var(--tua), -.045em .045em 0 var(--tua); }
+.dunia-pilih { align-self: center; justify-self: start; display: grid; gap: .9rem; width: 23rem; }
+.dunia-pilih button { text-align: left; padding: .9rem 1.2rem; display: grid; }
+.dunia-pilih b { font: 700 1.35rem/1.2 'Silkscreen', monospace; } .dunia-pilih span { font-weight: 500; }
+.dunia-pilih i { font-style: normal; font-size: .85rem; color: var(--bata); font-weight: 700; } .dunia-pilih i:empty { display: none; }
+.baris { display: flex; gap: .7rem; align-items: center; } #l-menu .baris { justify-self: end; margin-right: 12vw; }
+.nama-rupa { background: var(--tua); color: var(--krem); min-width: 9rem; text-align: center; padding: .6rem 1rem; font-weight: 700; }
+
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+#hud button { pointer-events: auto; }
+.atas { position: absolute; top: 1.2rem; display: flex; gap: .7rem; } .atas.kiri { left: 1.4rem; } .atas.kanan { right: 1.4rem; }
+.atas button { min-width: 6.2rem; min-height: 3.2rem; }
+.kabar { position: absolute; top: 5.4rem; left: 50%; transform: translateX(-50%); background: var(--tua); color: var(--krem); padding: .5rem 1.1rem; font-weight: 600; opacity: 0; } .kabar.ada { opacity: 1; }
+#pandu { position: absolute; top: 1.2rem; left: 50%; transform: translateX(-50%); background: var(--krem); border-bottom: .3rem solid var(--kunyit); padding: .8rem 1.1rem; width: min(27rem, 40vw); display: grid; gap: .5rem; justify-items: start; } #pandu button { min-height: 2.4rem; padding: .3rem .9rem; background: var(--krem2); border-color: #CDB887; }
+#stik { position: absolute; left: 1.4rem; bottom: 9.5rem; width: 9rem; height: 9rem; border: .3rem solid var(--krem); background: rgba(18, 48, 47, .55); color: var(--krem); }
+#stik b { position: absolute; inset: 0 0 58% 0; background: rgba(255, 243, 214, .28); display: grid; place-items: center; font-size: 1rem; }
+#stik u { position: absolute; top: 16%; text-decoration: none; font-size: 1.1rem; left: .4rem; } #stik u + u { left: auto; right: .4rem; }
+#stik i { position: absolute; left: 50%; top: 50%; width: 1.9rem; height: 1.9rem; margin: -.95rem; background: var(--krem); border: .2rem solid var(--tua); }
+#stik p { position: absolute; top: calc(100% + .5rem); left: -.3rem; white-space: nowrap; background: var(--tua); padding: .2rem .6rem; font-weight: 650; font-size: .95rem; }
+#stik.pegang { border-color: var(--kunyit); } #stik.pegang i { background: var(--kunyit); } #stik.pegang b { background: rgba(245, 166, 35, .5); } #stik.hilang i { opacity: .25; }
+.bawah { position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); display: grid; justify-items: center; gap: .7rem; }
+#sabuk { display: flex; gap: .35rem; background: var(--tua); padding: .4rem; }
+#sabuk button { width: 4.3rem; height: 4.3rem; padding: .2rem; background: var(--hijau); border: 0; color: var(--krem); font-size: .8rem; display: grid; place-items: center; }
+#sabuk button.pilih { background: var(--krem); color: var(--tua); outline: .25rem solid var(--kunyit); }
+#sabuk canvas { width: 3.7rem; height: 3.7rem; display: block; } #sabuk b { font-size: 1rem; }
+#alat-bar { background: var(--tua); color: var(--krem); padding: .5rem .6rem .5rem 1.1rem; display: flex; gap: .7rem; align-items: center; font-weight: 600; }
+
+.papan.tas { width: min(66rem, 94vw); height: min(40rem, 90vh); display: grid; grid-template-columns: 11rem 1fr; gap: 1.1rem; padding: 1.1rem; } .papan.tas > * + * { margin-top: 0; }
+#tas-tab { display: flex; flex-direction: column; gap: .3rem; } #tas-tab button { flex: 1; min-height: 0; padding: .1rem .8rem; text-align: left; background: var(--krem2); border: 0; } #tas-tab button.nyala { background: var(--hijau); }
+.tas-isi { display: grid; grid-template-rows: 1fr auto; gap: .8rem; min-height: 0; } .tas-isi .baris { justify-content: flex-end; } .tas-isi .utama { margin-left: auto; }
+#tas-kisi { display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr)); gap: .45rem; min-height: 0; }
+#tas-kisi button { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding: .3rem; background: #F6E6BE; border: 0; font-size: .82rem; line-height: 1.15; min-height: 0; } #tas-kisi canvas { height: 100%; aspect-ratio: 1; min-height: 0; max-width: 100%; }
+.papan.jeda { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; width: min(40rem, 90vw); } .papan.jeda > * + * { margin-top: 0; } .papan.jeda h2, .papan.jeda .utama { grid-column: 1 / -1; } .papan.jeda button:not(.utama) { background: var(--krem2); border-color: #CDB887; }
+#putus { position: fixed; left: 50%; bottom: 9rem; transform: translateX(-50%); z-index: 40; font-weight: 700; max-width: 80vw; }
+
+.hal-kamera { background: var(--tua); font-size: 17px; } .hal-kamera main { position: fixed; inset: 0; overflow: auto; display: grid; place-items: center; padding: 1rem; } #cermin { position: fixed; inset: 0; width: 100%; height: 100%; }
+.hal-kamera .papan { max-width: 26rem; } .hal-kamera h1 { font: 800 1.6rem/1.2 'Rubik Variable', sans-serif; }
+.hal-kamera input { font: 800 1.8rem 'Rubik Variable', sans-serif; letter-spacing: .15em; width: 100%; padding: .5rem .8rem; border: .18rem solid var(--tua); background: #fff; color: var(--tua); border-radius: 0; text-transform: uppercase; } .hal-kamera button, progress { width: 100%; }
+#k-hidup { align-self: end; display: grid; gap: .5rem; text-align: center; } #k-hidup .papan { margin: 0; padding: .7rem 1rem; font-size: 1rem; }
+@media (max-width: 760px) { .papan.dua { grid-template-columns: 1fr; gap: 1rem; max-height: 94vh; overflow: auto; } }
+
+#bidik, #petunjuk { display: none; }
+[data-kendali=pad] #stik { display: none; } [data-kendali=pad] #kursor { visibility: hidden; }
+[data-kendali=pad] #bidik { display: block; position: absolute; left: 50%; top: 50%; width: 1.5rem; height: 1.5rem; margin: -.75rem; background: linear-gradient(var(--krem), var(--krem)) 50% / 100% .22rem no-repeat, linear-gradient(var(--krem), var(--krem)) 50% / .22rem 100% no-repeat; filter: drop-shadow(0 0 .08rem var(--tua)); }
+[data-kendali=pad] #petunjuk:not(:empty) { display: block; position: absolute; left: 1.4rem; top: 6rem; background: var(--tua); color: var(--krem); padding: .5rem .8rem; font-size: .9rem; font-weight: 600; white-space: pre-line; opacity: .88; }
+#stik-hp { position: fixed; inset: 0; touch-action: none; color: var(--krem); font-size: 15px; }
+#st-kiri, #st-kanan { position: absolute; top: 0; bottom: 0; touch-action: none; display: grid; place-items: center; } #st-kiri { left: 0; width: 42%; background: #173B39; } #st-kanan { right: 0; width: 58%; } #st-kiri p, #st-kanan p { opacity: .55; pointer-events: none; } #st-kanan p { transform: translateY(-3.5rem); }
+#st-tuas { position: absolute; width: 34vmin; height: 34vmin; margin: -17vmin; border: 3px solid var(--krem); pointer-events: none; display: none; place-items: center; } #st-tuas.ada { display: grid; } #st-tuas i { width: 14vmin; height: 14vmin; background: var(--kunyit); }
+.st-atas { position: absolute; left: max(.6rem, env(safe-area-inset-left)); right: max(.6rem, env(safe-area-inset-right)); top: max(.6rem, env(safe-area-inset-top)); display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; pointer-events: none; }
+.st-tombol { position: absolute; right: max(.8rem, env(safe-area-inset-right)); bottom: max(.8rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 5.6rem); gap: .45rem; }
+#stik-hp button { width: auto; pointer-events: auto; touch-action: none; padding: .3rem .7rem; } .st-tombol button { min-height: 3.6rem; font-size: .95rem; } .st-tombol button:last-child { grid-column: 1 / -1; min-height: 2.6rem; }

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12302F">
+<title>Kota Kita</title>
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/dist/gaya.css">
+</head>
+<body>
+<canvas id="panggung"></canvas>
+
+<section class="layar" id="l-sambung">
+  <div class="papan dua">
+    <div>
+      <h1>Kota Kita</h1>
+      <p>Bangun kota balok pakai tangan. HP atau iPad jadi kameranya, atau pakai gamepad.</p>
+      <ol>
+        <li>Pindai kode ini dengan HP atau iPad di Wi-Fi yang sama.</li>
+        <li>Kalau muncul peringatan keamanan, pilih <b>Lanjutan</b>, lalu <b>Buka situs</b>.</li>
+        <li>Pilih HP jadi stik, atau nyalakan kamera untuk main pakai tangan.</li>
+        <li>Punya gamepad? Sambungkan ke TV, lalu tekan tombol apa saja.</li>
+      </ol>
+      <button id="b-sini" hidden>Pakai kamera perangkat ini</button>
+      <p id="s-status" aria-live="polite"></p>
+    </div>
+    <div class="qr"><div id="qr"></div><p>Kode <b id="s-kode"></b></p><p class="halus" id="s-alamat"></p></div>
+  </div>
+</section>
+
+<section class="layar" id="l-menu">
+  <h1 class="judul">Kota Kita</h1>
+  <div class="dunia-pilih">
+    <button data-dunia="kota"><b>Kota</b><span>Kota lengkap, tinggal ditambah</span><i></i></button>
+    <button data-dunia="alam"><b>Alam</b><span>Bukit, hutan, dan danau</span><i></i></button>
+    <button data-dunia="datar"><b>Lahan kosong</b><span>Tanah rata untuk kotamu sendiri</span><i></i></button>
+  </div>
+  <div class="baris"><button id="b-rupa-kiri" aria-label="Karakter sebelumnya">◀</button><p class="nama-rupa" id="nama-rupa"></p><button id="b-rupa-kanan" aria-label="Karakter berikutnya">▶</button></div>
+</section>
+
+<section class="layar" id="l-muat"><p class="papan" id="muat-teks">Menyusun balok</p></section>
+
+<section id="hud" hidden>
+  <div class="atas kiri"><button id="b-jeda">Menu</button><button id="b-batal">Batal</button></div>
+  <div class="atas kanan"><button id="b-terbang">Terbang</button><button id="b-lihat">Kamera</button></div>
+  <p class="kabar" id="kabar" aria-live="polite"></p>
+  <div id="pandu" hidden><p id="pandu-teks"></p><button id="b-lewati">Lewati</button></div>
+  <div id="bidik"></div>
+  <p id="petunjuk"></p>
+  <div id="stik"><b>JALAN</b><u>◀</u><u>▶</u><i></i><p id="stik-teks"></p></div>
+  <div class="bawah">
+    <div id="alat-bar" hidden><span id="alat-teks"></span><button id="b-putar">Putar</button><button id="b-selesai">Selesai</button></div>
+    <div id="sabuk"></div>
+  </div>
+</section>
+
+<section class="layar" id="l-tas">
+  <div class="papan tas">
+    <nav id="tas-tab"></nav>
+    <div class="tas-isi"><div id="tas-kisi"></div>
+      <div class="baris"><button id="b-hal-kiri">◀</button><span id="tas-hal"></span><button id="b-hal-kanan">▶</button><button class="utama" id="b-tas-tutup">Tutup</button></div></div>
+  </div>
+</section>
+
+<section class="layar" id="l-jeda">
+  <div class="papan jeda">
+    <h2>Istirahat dulu</h2>
+    <button class="utama" id="b-lanjut">Lanjut main</button>
+    <button id="b-waktu"></button>
+    <button id="b-peka"></button>
+    <button id="b-tepi"></button>
+    <button id="b-kidal"></button>
+    <button id="b-mutu"></button>
+    <button id="b-kendali"></button>
+    <button id="b-pandu">Ulangi panduan</button>
+    <button id="b-ulang">Bangun ulang dunia ini</button>
+    <button id="b-keluar">Simpan dan pilih dunia</button>
+  </div>
+</section>
+
+<p class="papan" id="putus" hidden></p>
+<canvas id="kursor" width="220" height="220"></canvas>
+<script type="module" src="/dist/layar.js"></script>
+</body>
+</html>
