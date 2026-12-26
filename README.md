@@ -55,7 +55,7 @@ Kidal? Tukar lewat **Menu**, **Tangan penunjuk**.
 
 ## Isi
 
-- Tiga dunia: Kota (sudah lengkap), Alam, dan Lahan kosong. Tersimpan otomatis di folder `simpanan/`.
+- Tiga dunia: Kota (sudah lengkap), Alam, dan Lahan kosong. Tersimpan otomatis di folder `simpanan/`. Cadangannya ada di `cadangan/`: untuk memulihkan, matikan server, lalu salin berkas `.kota` dari sana ke `simpanan/`.
 - Semua balok langsung ada di **Tas**, tidak perlu menambang.
 - Bangunan jadi: rumah, masjid, sekolah, rumah sakit, gedung, jalan, taman, dan lainnya, lengkap dengan perabot.
 - Air: pilih Air lalu cubit tanah untuk menggali sungai, lubang untuk mengisi kolam, atau sisi tembok untuk air terjun. Danau, sungai, dan air terjun jadi ada di Tas > Taman & jalan.
